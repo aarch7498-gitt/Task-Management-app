@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TaskFlow | Task Management App</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="auth">
+  <div class="auth-card">
+    <div class="brand">Task<i>Flow</i></div>
+    <p class="tag">Create, update and track your tasks.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabLogin" aria-selected="true">Log in</button>
+      <button role="tab" id="tabReg" aria-selected="false">Sign up</button>
+    </div>
+    <form id="authForm" autocomplete="on">
+      <div id="nameWrap" hidden><label for="aName">Name</label><input id="aName" autocomplete="name"></div>
+      <label for="aEmail">Email</label><input id="aEmail" type="email" required autocomplete="email">
+      <label for="aPass">Password (6+ characters)</label><input id="aPass" type="password" required minlength="6" autocomplete="current-password">
+      <p class="err" id="authErr" role="alert"></p>
+      <button class="btn primary" id="authBtn" type="submit">Log in</button>
+    </form>
+    <p class="note">Demo app: accounts and tasks are saved in this browser only. Passwords are hashed (SHA-256 with a salt) before saving.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="top"><div class="in">
+    <div class="brand">Task<i>Flow</i></div>
+    <div class="who"><span id="uName"></span>
+      <button class="btn small" id="themeBtn" aria-label="Switch light or dark theme">◐</button>
+      <button class="btn small" id="logout">Log out</button></div>
+  </div></header>
+  <main>
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><b id="sTotal">0</b><span>Total tasks</span></div>
+      <div class="stat"><b id="sDoing">0</b><span>In progress</span></div>
+      <div class="stat"><b id="sLate">0</b><span>Overdue</span></div>
+      <div class="stat"><b id="sPct">0%</b><span>Completed</span><div class="bar"><div id="sBar"></div></div></div>
+    </section>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search tasks" aria-label="Search tasks">
+      <select id="fp" aria-label="Filter by priority"><option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      <button class="btn primary" id="newBtn">+ New task</button>
+    </div>
+    <div class="board" id="board"></div>
+  </main>
+  <footer>Open TaskFlow in two tabs: changes appear in both live.</footer>
+</div>
+
+<dialog id="dlg">
+  <form id="tForm">
+    <h2 id="dTitle">New task</h2>
+    <label for="tTitle">Title</label><input id="tTitle" required maxlength="80">
+    <label for="tDesc">Description</label><textarea id="tDesc" maxlength="400"></textarea>
+    <div class="row">
+      <div><label for="tPri">Priority</label><select id="tPri"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></div>
+      <div><label for="tDue">Due date</label><input id="tDue" type="date"></div>
+    </div>
+    <label for="tStat">Status</label><select id="tStat"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select>
+    <div class="dact"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn primary" type="submit">Save task</button></div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
